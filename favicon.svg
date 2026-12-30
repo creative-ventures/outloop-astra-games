@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Outloop</title>
+  <rect width="512" height="512" fill="#ee3123"/>
+  <g fill="#fff" transform="translate(92.16 99.8101) scale(1.2750195)">
+    <path d="M108 3Q118-3 129 3L187 36Q197 42 197 54V111L159 133C149 139 138 133 138 122V54L64 97Q59 99.8 59 106V190L117 156C127 150 138 156 138 167V213L90 241Q79 248 68 242L11 209Q0 203 0 191V78Q0 65 11 59Z"/>
+    <path d="M198 112L245 139Q257 146 257 159V202Q257 214 246 220L209 241Q198 248 186 241L139 214L192 183Q198 180 198 174Z"/>
+  </g>
+</svg>

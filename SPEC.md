@@ -44,9 +44,9 @@ In the colored regions corresponding to organs, dense blocks rise toward the cen
 
 ## Camera and layer controls
 
-**Full body** frames the entire figure. **Close-up** shows the head and chest. Both preserve the current viewing angle. **Left oblique**, **Front** and **Right oblique** rotate the camera around the selected point while preserving zoom. The oblique angles are 45° to either side of Front. Open `?view=detail#3` to start with a close-up of Body.
+The camera opens in **Close-up** at the **Left oblique** angle. **Full body** frames the entire figure. **Close-up** shows the head and chest. Both preserve the current viewing angle. **Left oblique**, **Front** and **Right oblique** rotate the camera around the selected point while preserving zoom. The oblique angles are 45° to either side of Front. Links can set the framing with `view=whole`, `view=detail` or `view=heart` and the angle with `angle=-45`, `angle=0` or `angle=45`.
 
-Scroll over the map, pinch or double-click to zoom around a point. Zoom ranges from 55% to 800%. The ruler has **+** on the left and **−** on the right. Drag to pan along the camera’s horizontal and vertical axes. Shift-drag, right-drag or use rotation mode to change the angle. Successive presses of Escape close an expanded diagram, collapse the scenario and restore the initial camera view.
+Scroll over the map, pinch or double-click to zoom around a point. Zoom ranges from 55% to 800%. The ruler has **+** on the left and **−** on the right. Drag to pan along the camera’s horizontal and vertical axes. Shift-drag, right-drag or use rotation mode to change the angle. Successive presses of Escape close an expanded diagram, collapse the scenario and reset the camera to **Full body** and **Front**.
 
 The matte dial in the lower left controls the layers. Its seven icons stay upright as the dial rotates. The selected icon stops in the red sector at the top. The dial can turn through multiple revolutions in either direction. Click an icon, turn the dial, scroll over it, use the arrow keys or press 1–7.
 

@@ -3,10 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Explore one living 3D world at seven scales, from atoms to the universe. Follow the same pulse through cells, a city and a galaxy, then compare the paths a story can take.">
-  <meta name="theme-color" content="#262d2d">
   <title>Outloop · One world, seven scales</title>
-  <link rel="icon" href="mark.svg">
+  <meta name="description" content="Explore one 3D world at seven scales, from atoms to the universe. Follow a question through branching diagrams and compare how different choices play out.">
+  <meta name="application-name" content="Outloop">
+  <meta name="theme-color" content="#262d2d">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://creative-ventures.github.io/outloop-astra-games/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Outloop">
+  <meta property="og:url" content="https://creative-ventures.github.io/outloop-astra-games/">
+  <meta property="og:title" content="Outloop · One world, seven scales">
+  <meta property="og:description" content="Explore one 3D world at seven scales, from atoms to the universe. Follow a question through branching diagrams and compare how different choices play out.">
+  <meta property="og:image" content="https://creative-ventures.github.io/outloop-astra-games/posters/outloop.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="White Outloop logo on a red background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Outloop · One world, seven scales">
+  <meta name="twitter:description" content="Explore one 3D world at seven scales, from atoms to the universe. Follow a question through branching diagrams and compare how different choices play out.">
+  <meta name="twitter:image" content="https://creative-ventures.github.io/outloop-astra-games/posters/outloop.png">
+  <meta name="twitter:image:alt" content="White Outloop logo on a red background">
+  <meta name="apple-mobile-web-app-title" content="Outloop">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="fonts/faces.css?v=47">
   <link rel="stylesheet" href="dial.css?v=47">
   <link rel="stylesheet" href="style.css?v=47">
@@ -23,7 +47,7 @@
   <script defer src="narrative.js?v=47"></script>
   <script defer src="branches.js?v=47"></script>
   <script defer src="locale.js?v=47"></script>
-  <script defer src="camera.js?v=47"></script>
+  <script defer src="camera.js?v=48"></script>
   <script defer src="dial.js?v=47"></script>
   <script defer src="game.js?v=47"></script>
   <script defer src="diagram.js?v=47"></script>
@@ -56,13 +80,13 @@
     <div class="viewControls">
       <div class="views" role="group" aria-label="Camera framing">
         <span class="selector" aria-hidden="true"></span>
-        <button id="whole" aria-pressed="true" title="Show the whole figure">Full body</button>
-        <button id="detail" aria-pressed="false" title="Study the upper body">Close-up</button>
+        <button id="whole" aria-pressed="false" title="Show the whole figure">Full body</button>
+        <button id="detail" aria-pressed="true" title="Study the upper body">Close-up</button>
       </div>
       <div class="views" role="group" aria-label="Viewing angle" id="angles">
         <span class="selector" aria-hidden="true"></span>
-        <button data-angle="left" aria-pressed="false" title="View from the front left">Left oblique</button>
-        <button data-angle="front" aria-pressed="true" title="Front view · City from above">Front</button>
+        <button data-angle="left" aria-pressed="true" title="View from the front left">Left oblique</button>
+        <button data-angle="front" aria-pressed="false" title="Front view · City from above">Front</button>
         <button data-angle="right" aria-pressed="false" title="View from the front right">Right oblique</button>
       </div>
     </div>

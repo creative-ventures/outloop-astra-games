@@ -49,13 +49,12 @@ function initCamera(){
     pose.distance=target.distance=d0/zoom
     if(first){
       const params=new URLSearchParams(location.search)
-      const view=params.get('view'),angle=Number(params.get('angle'))
-      if(Math.abs(angle)===45)target.yaw=angle<0?angles.left:angles.right
-      if(view==='detail')detail()
+      const view=params.get('view'),angle=Number(params.get('angle')??-45)
+      target.yaw=angle===0?angles.front:angle===45?angles.right:angles.left
       if(view==='heart'){
         const zoom=Math.min(5.15,width/(pixels*.41))
         Object.assign(target,{distance:d0/zoom,x:0,y:1.291,z:.052})
-      }
+      }else if(view!=='whole')detail()
       Object.assign(pose,target)
     }
     first=false
