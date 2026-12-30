@@ -1,5 +1,10 @@
 # Attribution
 
+Outloop © 2026 CV. The [MIT License](LICENSE) covers Outloop’s original code
+and documentation. Third-party materials retain their own terms.
+
+## Anatomical models
+
 The models are adapted works. Anyone who displays or redistributes them must
 keep these credits.
 

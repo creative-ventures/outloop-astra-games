@@ -2,6 +2,7 @@
   "name": "outloop-astra-games",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "start": "node server.mjs",
     "mcp": "node mcp.mjs",

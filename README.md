@@ -139,3 +139,11 @@ npm run check:scene
 ```
 
 The tests cover the 3D geometry, pulse timing, scenario validation, MCP tools, HTTP transport and stdio sampling. The Playwright check exercises the seven layers, camera controls, diagram navigation, language switching, copyable agent message, live JSON edits and compact layouts. It uses an isolated server and reports browser frame intervals for that run. See the [visual review guide](CHECKER.md) for a manual walkthrough.
+
+## License
+
+CV publishes Outloop’s original code and documentation under the [MIT License](LICENSE). You can use, modify and distribute them for free, including in commercial products. Keep the copyright and license notices in all copies or substantial portions of the software.
+
+The anatomical models, map data, fonts and third-party libraries have their own [terms and credits](CREDITS.md).
+
+For custom development and support, contact CV at [sales@cv.rocks](mailto:sales@cv.rocks).
