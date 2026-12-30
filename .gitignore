@@ -1,0 +1,12 @@
+node_modules/
+.layers/
+dist/
+_site/
+.DS_Store
+.env
+.env.*
+*.log
+
+# Keep personal demos local. Add a specific JSON file explicitly to publish it.
+scenarios/*.json
+!scenarios/team-queue.json

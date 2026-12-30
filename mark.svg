@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 245" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="165" y2="245" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e6e6e6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="138" y1="175" x2="257" y2="175" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2f2f2"/>
+      <stop offset="1" stop-color="#cecece"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#top)" d="M108 3Q118-3 129 3L187 36Q197 42 197 54V111L159 133C149 139 138 133 138 122V54L64 97Q59 99.8 59 106V190L117 156C127 150 138 156 138 167V213L90 241Q79 248 68 242L11 209Q0 203 0 191V78Q0 65 11 59Z"/>
+  <path fill="url(#fold)" d="M198 112L245 139Q257 146 257 159V202Q257 214 246 220L209 241Q198 248 186 241L139 214L192 183Q198 180 198 174Z"/>
+</svg>

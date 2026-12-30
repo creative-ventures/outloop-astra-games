@@ -1,0 +1,26 @@
+/* A matte annular scale with a fixed red sector at twelve o’clock. */
+#dial {
+  position:absolute;left:var(--pad);bottom:var(--bottom);width:var(--wheel);aspect-ratio:1;
+  direction:ltr;touch-action:none;user-select:none;cursor:grab;border-radius:50%
+}
+#dial::before {
+  content:"";position:absolute;inset:0;border-radius:inherit;background:var(--oc-panel);
+  mask:radial-gradient(circle closest-side,transparent calc(35% - .5px),#000 calc(35% + .5px))
+}
+#ring,#indicator,#layers {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+#ring {pointer-events:none;color:var(--oc-ink-label)}
+#indicator {pointer-events:none;color:var(--oc-primary)}
+#indicator svg {width:100%;height:100%}
+#layers button {
+  position:absolute;left:50%;top:50%;width:25%;height:25%;margin:-12.5%;
+  display:grid;place-items:center;touch-action:none;border-radius:50%;color:var(--oc-ink)
+}
+#layers svg {pointer-events:none;width:43%;height:43%}
+#layers button:hover {color:var(--oc-primary)}
+#layers button.covered {color:var(--oc-primary-ink)}
+#layers button.covered svg {stroke-width:1.9}
+#layers button:focus-visible svg {stroke-width:2.8}
+#dial:active,#dial:active button {cursor:grabbing}
+@media(max-width:680px),(max-height:480px) {
+  #layers svg {width:50%;height:50%}
+}

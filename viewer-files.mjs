@@ -1,0 +1,8 @@
+// Only browser assets belong in the static build and the local HTTP routes.
+const localeFiles=['en','ru','zh-Hans','ar'].flatMap(lang=>['locales/'+lang+'.js','locales/details-'+lang+'.js'])
+const fonts=['onest','sciencegothic'].flatMap(face=>['-latin.woff2','-cyrillic.woff2','-OFL.txt'].map(ext=>'fonts/'+face+ext))
+export const viewerFiles=[
+  ...localeFiles,...fonts,'fonts/faces.css','dial.css','mark.svg','locale.js','index.html','game.js',
+  'dist/scene.js','dist/worker.js','dist/anatomy.bin','dist/coasts.json','dial.js','CREDITS.md',
+  'camera.js','diagram.js','branches.js','narrative.js','scenarios.js','style.css'
+]
