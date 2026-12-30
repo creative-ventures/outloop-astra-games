@@ -1,7 +1,11 @@
 # Attribution
 
-Outloop © 2026 CV. The [MIT License](LICENSE) covers Outloop’s original code
-and documentation. Third-party materials retain their own terms.
+Outloop © 2026 Creative Ventures L.L.C-FZ · Trade License No. 2539819.01
+
+Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, United Arab Emirates
+
+The [MIT License](LICENSE) covers Outloop’s original code and documentation.
+Third-party materials retain their own terms.
 
 ## Anatomical models
 

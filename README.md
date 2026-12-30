@@ -142,8 +142,12 @@ The tests cover the 3D geometry, pulse timing, scenario validation, MCP tools, H
 
 ## License
 
-CV publishes Outloop’s original code and documentation under the [MIT License](LICENSE). You can use, modify and distribute them for free, including in commercial products. Keep the copyright and license notices in all copies or substantial portions of the software.
+Copyright © 2026 [Creative Ventures L.L.C-FZ](https://www.cv.rocks/)\
+Trade License No. 2539819.01\
+Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, United Arab Emirates
+
+The [MIT License](LICENSE) covers Outloop’s original code and documentation. You can use, modify and distribute them for free, including in commercial products. Keep the copyright and license notices in all copies or substantial portions of the software.
 
 The anatomical models, map data, fonts and third-party libraries have their own [terms and credits](CREDITS.md).
 
-For custom development and support, contact CV at [sales@cv.rocks](mailto:sales@cv.rocks).
+For custom development and support, contact [sales@cv.rocks](mailto:sales@cv.rocks).
