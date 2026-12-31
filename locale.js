@@ -4,7 +4,7 @@ async function loadStars(){
   const key='outloop.githubStars'
   const show=count=>{
     if(Number.isSafeInteger(count)&&count>=0){
-      $('starCount').textContent=count<1000?count:new Intl.NumberFormat('en',{notation:'compact'}).format(count)
+      $('starCount').textContent=count===0?'':new Intl.NumberFormat('en',{notation:'compact'}).format(count)
     }
   }
   try{show(JSON.parse(localStorage.getItem(key)))}catch{}

@@ -47,8 +47,7 @@ svg {width:20px;height:20px;display:block;flex-shrink:0}
 #question:hover,#allBranches:hover,#back:hover {filter:brightness(.91)}
 #how,#github {background:var(--oc-panel)}
 #github {display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;padding-inline:12px}
-#github .stars {display:flex;align-items:center;gap:4px;padding-left:9px;margin-left:2px;border-left:1px solid var(--oc-wire);font-variant-numeric:tabular-nums}
-#github .stars>span:first-child {color:#ffd36b;font-size:15px;line-height:1}
+#starCount {font-variant-numeric:tabular-nums}
 #starCount:empty {display:none}
 .brand {display:inline-flex;margin-right:10px;align-items:center;gap:.34em;font:830 24px/1 var(--display)}
 .brand img {width:.97em;height:auto}
@@ -341,7 +340,6 @@ html[dir=rtl] #langSelect {direction:rtl}
 @media(max-width:1320px){
   #github>span:first-of-type {display:none}
   #github {gap:5px;padding-inline:9px}
-  #github .stars {border:0;padding:0;margin:0}
 }
 @media(max-width:1210px){
   .camera {--key:32px}
@@ -500,8 +498,10 @@ html[dir=rtl] #langSelect {direction:rtl}
   #tree {gap:10px}
 }
 @media(max-width:385px) and (min-height:481px){
-  #github .stars {display:none}
-  #github {padding-inline:6px}
+  #github {padding-inline:6px;font-size:12px}
+}
+@media(max-width:370px) and (min-height:481px){
+  #github {flex-direction:column;justify-content:center;gap:1px;min-width:30px;padding-inline:3px;font-size:11px;line-height:1}
 }
 @media(max-width:355px) and (min-height:481px){
   #choose {padding-inline:7px 5px;gap:2px;font-size:14px}
@@ -532,7 +532,7 @@ html[dir=rtl] #langSelect {direction:rtl}
   #mast {gap:4px}
   #mast #how {width:30px}
   #mast #question {padding-inline:7px;font-size:13px}
-  #github .stars {display:none}
+  #github {padding-inline:5px;font-size:12px}
   .views button,#angles button {padding-inline:3px}
 }
 @media(prefers-reduced-motion:reduce){
