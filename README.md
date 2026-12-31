@@ -2,13 +2,13 @@
 
 Outloop explores a question through seven connected worlds, from atoms to the universe. Follow an analogy, compare two possible outcomes and see where a different choice changes the story.
 
-[**Open Outloop**](https://creative-ventures.github.io/outloop-astra-games/) · [Full diagram](https://creative-ventures.github.io/outloop-astra-games/?scenario=defense&branch=all#3) · [Concept](CONCEPT.md) · [Specification](SPEC.md) · [Agent guide](MCP.md) · [Example scenario](scenarios/team-queue.json)
+[**Open Outloop**](https://creative-ventures.github.io/outloop-astra-games/) · [Full diagram](https://creative-ventures.github.io/outloop-astra-games/?scenario=defense&branch=all#3) · [Concept](CONCEPT.md) · [Specification](SPEC.md) · [For AI agents](#for-ai-agents) · [Agent guide](MCP.md) · [Example scenario](scenarios/team-queue.json)
 
 ## Quick start
 
 **Explore in a browser.** The viewer uses HTML, CSS, JavaScript and Three.js. Open [the live demo](https://creative-ventures.github.io/outloop-astra-games/) in a browser with WebGL 2 to explore the built-in scenarios. Choose **For your agent** to copy a message into an AI chat. You can brainstorm there without installing Outloop or connecting MCP.
 
-**Create a local demo.** Clone this repository, open its root directory and use Node.js 24.
+**Create a local demo.** Use Node.js 24. Clone the [Outloop repository](https://github.com/creative-ventures/outloop-astra-games) with the commands below, or [download the ZIP](https://github.com/creative-ventures/outloop-astra-games/archive/refs/heads/main.zip), extract it and run the two npm commands in the extracted folder.
 
 ```sh
 git clone https://github.com/creative-ventures/outloop-astra-games.git
@@ -20,6 +20,25 @@ npm start
 Open [Outloop on your computer](http://127.0.0.1:4186/). The start command builds the viewer assets and runs an Express server on port 4186. Leave it running while you create [a scenario with JSON](#add-a-scenario-with-json) or [a diagram through MCP](#work-through-mcp). Neither the viewer nor the local service requires an API key. A connected client provides the AI model.
 
 The hosted viewer serves static files. Scenario editing, saved revisions and the MCP endpoint run on your computer. To rebuild after changing a file under `src/`, run `npm run build` and refresh the tab.
+
+## For AI agents
+
+Try this prompt in a coding agent, replacing the first sentence with your own question.
+
+> Why do small changes take my team a week to ship? Compare two explanations in chat. Then download or clone <https://github.com/creative-ventures/outloop-astra-games> and follow MCP.md to build a local demo. Create a new JSON scenario with seven branches. In the city branch, show what happens when one ticket desk handles every request. Give me links to the demo and the full diagram.
+
+To refine the same demo, try a follow-up.
+
+> Keep the other six branches. In the city branch, split the queue into ticket sales and refunds. Show who still has to wait, then verify the updated diagram.
+
+### Agent instructions
+
+Read [MCP.md](MCP.md) and work in the user's language. For brainstorming, compare two analogies in chat and explain where each breaks down. You can do this without installing anything.
+
+When the user asks for an interactive demo, follow the [local setup](#quick-start) and choose one path.
+
+- **Edit the interface through JSON.** Copy [team-queue.json](scenarios/team-queue.json) to `scenarios/<slug>.json`. Use the [scenario format](#add-a-scenario-with-json) to change the menu entry, question, cards and connections across all seven worlds without editing application code. Run `npm run check:scenarios`, open both links for the new file and share them with the user.
+- **Save a version through MCP.** Connect to `http://127.0.0.1:4186/mcp` and read `layers://guide`. Use [publish_scenario](#work-through-mcp) for a new demo or `get_branch` and `draw_branch` for one branch. Verify and return the links from the tool.
 
 ## Explore
 
@@ -124,6 +143,8 @@ The server keeps local questions and replies in `.layers/history.json`. The open
 ## GitHub Pages
 
 A push to `main` builds and tests the project, then deploys the viewer to [GitHub Pages](https://creative-ventures.github.io/outloop-astra-games/). To preview the static build, run `npm run build:pages` and serve `_site/` over HTTP. The build includes the 3D assets, locales and valid JSON scenarios from the checkout. The MCP service and local history stay on your machine.
+
+The GitHub button opens the repository in a new tab. On the public site it fetches the star count from GitHub and keeps the last successful count in the browser. The local viewer skips this request.
 
 New JSON scenarios are ignored by Git by default. To share one on the public site, review its contents and explicitly add that file with `git add -f scenarios/my-topic.json` before committing and pushing. A local static build includes even untracked scenarios, so check the files before sharing a local copy of `_site/`.
 

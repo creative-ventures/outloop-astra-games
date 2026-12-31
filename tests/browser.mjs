@@ -30,6 +30,7 @@ async function waitForDial(page,index){
 }
 
 const scales=['atoms','cells','body','city','planet','galaxy','universe']
+const repository='https://github.com/creative-ventures/outloop-astra-games'
 const defense=examples.find(s=>s.id==='defense')
 async function chooseScenario(page,id){
   await page.click('#choose')
@@ -41,13 +42,18 @@ async function chooseScenario(page,id){
 
 async function checkHeader(page){
   const {width,height}=page.viewportSize()
-  const reachable=await page.locator('#mast :is(select,button)').evaluateAll(items=>items.filter(el=>{
+  const reachable=await page.locator('#mast :is(select,button,a)').evaluateAll(items=>items.filter(el=>{
     const r=el.getBoundingClientRect()
-    return !el.disabled&&el.getAttribute('aria-label')?.trim()&&r.width>0&&r.height>0&&
+    return !el.disabled&&(el.getAttribute('aria-label')?.trim()||el.querySelector('img[alt]')?.alt)&&r.width>0&&r.height>0&&
       r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&
       el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
   }).map(el=>el.id))
-  assert.deepEqual(reachable,['language','question','how'],'Header controls at '+width+' × '+height)
+  assert.deepEqual(reachable,['language','question','how','github'],'Header controls at '+width+' × '+height)
+  assert.equal(await page.getAttribute('#github','href'),repository)
+  if(width>=1100&&height>620){
+    const sizes=await page.locator('#mast button,#language,#github,.views button,#allBranches').evaluateAll(items=>items.map(el=>getComputedStyle(el).fontSize))
+    assert.deepEqual([...new Set(sizes)],['15px'])
+  }
 }
 
 async function checkHighlight(page,active){
@@ -415,7 +421,8 @@ async function checkAgentMessage(page,revisionId,branchTitle){
       assert.match(text,/\b(UI|interface|browser|app)\b/i)
       assert.match(text,/\blocal(ly)?\b/i)
     }
-    for(const term of [await page.evaluate(()=>outloopRepository),'MCP.md','npm start','scenarios/team-queue.json'])assert.ok(text.includes(term),lang+' · '+term)
+    assert.equal(await message.locator('a').getAttribute('href'),repository)
+    for(const term of [repository,'MCP.md','npm start','scenarios/team-queue.json','layers','nodes','npm run check:scenarios'])assert.ok(text.includes(term),lang+' · '+term)
     assert.doesNotMatch(text,/localhost[:/]|127\.0\.0\.1|scenarioId|\{args\}/i)
     assert.ok(!text.includes(revisionId)&&!text.includes(branchTitle),'The instructions are independent of the current branch')
     await page.click('#copyTask')
@@ -498,6 +505,7 @@ async function checkScenarioFiles(page,base,dir){
   const story={title:'Preview',question:'Where does this queue begin?',idea:'Work arrives faster than it leaves.',layers}
   await page.goto(base)
   await page.waitForSelector('#map[data-ready]')
+  await checkHeader(page)
   assert.equal(await option.count(),0)
   await writeFile(file,JSON.stringify(story))
   await option.waitFor({state:'attached'})
@@ -690,6 +698,8 @@ try{
   await waitForDial(page,6)
   assert.equal(await layer(),'universe')
   await page.keyboard.press('Escape')
+  // A drag interrupts the animated reset from the default left oblique view.
+  await page.waitForFunction(()=>camera.pose.yaw===0&&camera.pose.pitch===0)
   await page.keyboard.press('3')
   await page.keyboard.down('Shift')
   await page.mouse.move(690,280)

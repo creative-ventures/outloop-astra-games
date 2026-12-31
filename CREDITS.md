@@ -118,6 +118,10 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
+## GitHub
+
+The repository link uses the white Invertocat from [GitHub’s official logo kit](https://brand.github.com/foundations/logo). GitHub and the Invertocat are trademarks of GitHub, Inc.
+
 ## Local fonts
 
 [Science Gothic](https://fonts.google.com/specimen/Science+Gothic) and [Onest](https://fonts.google.com/specimen/Onest) come from Google Fonts. The local Latin and Cyrillic files include the [Science Gothic license](fonts/sciencegothic-OFL.txt) and the [Onest license](fonts/onest-OFL.txt).

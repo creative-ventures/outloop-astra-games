@@ -41,7 +41,7 @@ locales['zh-Hans']={
   copyTask:"复制",
   copied:"已复制",
   selectedText:"已选中文本",
-  agentTask:"请用 Outloop 的方法和我一起探讨问题。如果我还没有提出话题，请先问我想研究什么。尝试在原子、细胞、个人、城市、人类、星系和宇宙这七个尺度中找到一个共同的机制。\n\n先在聊天中讨论，无需打开应用。给出两个不同的类比，分别说明问题为何持续、维持现状会有什么后果，以及在这个世界里采取哪项具体行动会怎样改变结果。指出类比的局限，和我一起选出值得深入探讨的思路。\n\n当我要求制作交互演示时，请使用本地的 Outloop 项目或克隆公开仓库 {repo}。阅读 MCP.md，首次运行时执行 npm ci 和 npm start。根据我的问题，通过 MCP 创建七个分支，或参照 scenarios/team-queue.json 编写 scenarios/<slug>.json。验证后，把演示和完整图表的本地链接发给我。",
+  agentTask:"请用 Outloop 的方法帮我探索问题。如果我还没提供主题，先问我想探讨什么。先在聊天中讨论，无需安装应用。\n\n制作交互式演示时，如果本地还没有 Outloop，请从 GitHub 下载或克隆仓库。\n{repo}\n\n从原子、细胞、个人、城市、人类、星系和宇宙这七个尺度中找到一个共同的机制。在聊天中比较两个类比。问题为何持续？如果不做改变会怎样？采取什么行动能改变结果？说明每个类比的局限，并帮我选出一个。\n\n当我要求演示时，请阅读 MCP.md。使用 Node.js 24，首次运行 npm ci，然后运行 npm start。将 scenarios/team-queue.json 复制到 scenarios/<slug>.json。按 JSON 结构修改界面内容，无需改动代码。用 title 设置菜单项，question 和 idea 设置首张卡片，layers 定义七个分支。用 nodes 自定义卡片和连线。\n\n运行 npm run check:scenarios。验证演示和完整图表后，把两个本地链接发给我。后续可编辑 JSON 文件，或通过 MCP 保存新版本。",
   credits:"模型与字体来源"
 }
 })(typeof module==="undefined"?locales:module.exports)

@@ -1,5 +1,25 @@
 const $=id=>document.getElementById(id)
-const outloopRepository='https://github.com/creative-ventures/outloop-astra-games'
+const outloopRepository=$('github').href
+async function loadStars(){
+  const key='outloop.githubStars'
+  const show=count=>{
+    if(Number.isSafeInteger(count)&&count>=0){
+      $('starCount').textContent=count<1000?count:new Intl.NumberFormat('en',{notation:'compact'}).format(count)
+    }
+  }
+  try{show(JSON.parse(localStorage.getItem(key)))}catch{}
+  // Keep the local MCP viewer offline. Only the public site checks GitHub.
+  if(location.hostname!=='creative-ventures.github.io')return
+  try{
+    const response=await fetch('https://api.github.com/repos'+new URL(outloopRepository).pathname,
+      {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)})
+    if(!response.ok)return
+    const {stargazers_count:count}=await response.json()
+    show(count)
+    localStorage.setItem(key,JSON.stringify(count))
+  }catch{} // The link and any cached count still work offline.
+}
+loadStars()
 const codes={en:'EN',ru:'RU','zh-Hans':'中文',ar:'عربي'}
 const storageKey='outloop.language'
 function initialLanguage(){
@@ -47,7 +67,13 @@ function localizeControls(){
   }
   $('guide-heading').textContent=ui.how
   $('modal-heading').textContent=ui.messageTitle
-  $('agentMessage').textContent=ui.agentTask.replace('{repo}',outloopRepository)
+  const [before,after]=ui.agentTask.split('{repo}')
+  const link=document.createElement('a')
+  link.textContent=link.href=outloopRepository
+  link.dir='ltr'
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+  $('agentMessage').replaceChildren(before,link,after)
   for(const button of document.querySelectorAll('.close'))label(button,ui.close)
   $('guideBody').replaceChildren(...ui.guide.map(line=>{
     const p=document.createElement('p')
